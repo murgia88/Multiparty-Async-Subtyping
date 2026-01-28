@@ -1,0 +1,1 @@
+rec Y . p?b; rec X . [p!a; p?b; p!a; X, p!c; Y]

@@ -1,0 +1,2 @@
+[p?m; [r?b; [r!b, r!o], r?o; [r!b, r!o]], 
+ p?b; [r?b; [r!b, r!o], r?o; [r!b, r!o]]]

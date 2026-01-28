@@ -1,0 +1,1 @@
+p!z; p?a; rec X . [p?b; X, p?c; p?d; end]

@@ -1,0 +1,7 @@
+graph1 = 0:((a↦Q⊕b↦a↦Q)∪a↦5:((a↦Q⊕b↦a↦Q)∪(a↦{5}⊕b↦{0})))
+graph2 = (a↦Q⊕b↦a↦Q)
+graph1.subset(graph2) = false
+graph2.subset(graph1) = true
+n1 = (a↦Q⊕b↦Q)
+n2 = (a↦Q⊕b↦end)
+dejavu = Map()

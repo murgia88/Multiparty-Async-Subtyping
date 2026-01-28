@@ -1,0 +1,1 @@
+[p?one; p!v; rec X . [p?w; p!b; p?u; X, p?Z; p!a; p?y; X], p?two; p!o; p!i; p!A; p!y; p?s; rec X . [p?a; p!A; p!y; p!A; p!y; X, p?b; p!o; p!i; p!o; p!i; X]]

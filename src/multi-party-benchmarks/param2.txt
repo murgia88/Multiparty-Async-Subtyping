@@ -1,0 +1,1 @@
+rec x . [p!a1; [p?b1; x, p?b2; x, p?b3; x], p!a2; [p?b1; x, p?b2; x, p?b3; x], p!a3; [p?b1; x, p?b2; x, p?b3; x]]

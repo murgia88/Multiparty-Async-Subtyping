@@ -1,0 +1,336 @@
+\documentclass{article} 
+
+\usepackage{a4wide}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{tikz-qtree}
+\usetikzlibrary{trees}
+\usetikzlibrary{automata}
+\usepackage{pst-node}
+\usepackage{tikz-cd}
+\usepackage{url}
+\usepackage{thm-restate}
+\usepackage{datetime}
+
+\title{Calculating derivates to depth 3} 
+\author{Andy King} 
+\date{\today\ at \currenttime} 
+
+\begin{document} 
+\maketitle
+
+\section{$S_r$ and its duplicate}
+
+\begin{center}
+\begin{tabular}{c}
+\begin{tikzpicture}
+\tikzset{initial text=$ $}
+
+\node[state] at (2,-6) (n25) {$p!_{25}$};
+\node[state] at (0,-4) (n14) {$q!_{14}$};
+\node[state] at (4,-8) (n29) {$p!_{29}$};
+\node[initial, state] at (2,0) (n33) {$\cup_{33}$};
+\node[state] at (3,-2) (n32) {$p!_{32}$};
+\node[state] at (2,-8) (n23) {$q!_{23}$};
+\node[state] at (4,-6) (n30) {$p!_{30}$};
+\node[state] at (0,-2) (n16) {$p!_{16}$};
+\node[state] at (3,-4) (n31) {$\cup_{31}$};
+
+\draw[->, thick] (n33) edge [left] node {} (n16);
+\draw[->, thick] (n33) edge [left] node {} (n32);
+\draw[->, thick] (n16) edge [left] node {a} (n14);
+\draw[->, thick] (n16) edge [above, loop left] node {b} (n16);
+\draw[->, thick] (n14) edge [right, bend right] node {a} (n16);
+\draw[->, thick] (n32) edge [left] node {a} (n31);
+\draw[->, thick] (n31) edge [left] node {} (n25);
+\draw[->, thick] (n31) edge [left] node {} (n30);
+\draw[->, thick] (n25) edge [left] node {a} (n23);
+\draw[->, thick] (n25) edge [above, loop left] node {b} (n25);
+\draw[->, thick] (n23) edge [right, bend right] node {a} (n25);
+\draw[->, thick] (n30) edge [left, bend left] node {a} (n31);
+\draw[->, thick] (n30) edge [left] node {b} (n29);
+\draw[->, thick] (n29) edge [left, bend right] node {a} (n32);
+
+\end{tikzpicture}
+\end{tabular}
+\end{center}
+
+\newpage
+
+\section{$S'_r$:   derivative wrt $q!a$ to degree 2}
+
+\begin{center}
+\begin{tabular}{c}
+\begin{tikzpicture}
+\tikzset{initial text=$ $}
+
+\node[state] at (8,-8) (n120) {$p!$};
+\node[state] at (6,-8) (n110) {$p!$};
+\node[state] at (2,-6) (n78) {$p!$};
+\node[state] at (4,-8) (n97) {$p!$};
+\node[state] at (0,-4) (n66) {$p!$};
+\node[state] at (1,-2) (n80) {$p!$};
+\node[state] at (6,-2) (n123) {$p!$};
+\node[state] at (0,-6) (n63) {$q!$};
+\node[state] at (2,-8) (n75) {$q!$};
+\node[state] at (6,-12) (n106) {$q!$};
+\node[state] at (8,-6) (n121) {$p!$};
+\node[state] at (6,-10) (n109) {$p!$};
+\node[initial, state] at (4,0) (n124) {$\cup$};
+\node[state] at (2,-4) (n79) {$p!$};
+\node[state] at (4,-10) (n94) {$q!$};
+\node[state] at (5,-6) (n111) {$p!$};
+\node[state] at (6,-4) (n122) {$\cup$};
+
+\draw[->, thick] (n124) edge [left] node {} (n80);
+\draw[->, thick] (n124) edge [left] node {} (n123);
+\draw[->, thick] (n80) edge [left] node {a} (n66);
+\draw[->, thick] (n80) edge [left] node {b} (n79);
+\draw[->, thick] (n66) edge [left] node {a} (n63);
+\draw[->, thick] (n66) edge [above, loop left] node {b} (n66);
+\draw[->, thick] (n63) edge [right, bend right] node {a} (n66);
+\draw[->, thick] (n79) edge [left] node {a} (n78);
+\draw[->, thick] (n78) edge [left] node {a} (n75);
+\draw[->, thick] (n78) edge [above, loop left] node {b} (n78);
+\draw[->, thick] (n75) edge [right, bend right] node {a} (n78);
+\draw[->, thick] (n123) edge [left] node {a} (n122);
+\draw[->, thick] (n122) edge [left] node {} (n111);
+\draw[->, thick] (n122) edge [left] node {} (n121);
+\draw[->, thick] (n111) edge [left] node {a} (n97);
+\draw[->, thick] (n111) edge [left] node {b} (n110);
+\draw[->, thick] (n97) edge [left] node {a} (n94);
+\draw[->, thick] (n97) edge [above, loop left] node {b} (n97);
+\draw[->, thick] (n94) edge [right, bend right] node {a} (n97);
+\draw[->, thick] (n110) edge [left] node {a} (n109);
+\draw[->, thick] (n109) edge [left] node {a} (n106);
+\draw[->, thick] (n109) edge [above, loop left] node {b} (n109);
+\draw[->, thick] (n106) edge [right, bend right] node {a} (n109);
+\draw[->, thick] (n121) edge [left, bend left] node {a} (n122);
+\draw[->, thick] (n121) edge [left] node {b} (n120);
+\draw[->, thick] (n120) edge [left, bend right] node {a} (n123);
+
+\end{tikzpicture}
+\end{tabular}
+\end{center}
+
+\section{$S_r''$:  derivative wrt $q!a$ to degree 3}
+
+\begin{center}
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}
+\tikzset{initial text=$ $}
+
+\node[state] at (12,-6) (n276) {$p!_{276}$};
+\node[state] at (2,-6) (n185) {$p!_{185}$};
+\node[state] at (2,-8) (n184) {$p!_{184}$};
+\node[state] at (6,-10) (n228) {$p!_{228}$};
+\node[state] at (0,-8) (n164) {$q!_{164}$};
+\node[state] at (12,-8) (n275) {$p!_{275}$};
+\node[state] at (6,-12) (n224) {$q!_{224}$};
+\node[state] at (8,-10) (n245) {$p!_{245}$};
+\node[state] at (8,-14) (n240) {$q!_{240}$};
+\node[state] at (9,-2) (n278) {$p!_{278}$};
+\node[state] at (10,-12) (n263) {$p!_{263}$};
+\node[state] at (4,-10) (n199) {$q!_{199}$};
+\node[state] at (4,-8) (n203) {$p!_{203}$};
+\node[state] at (1,-4) (n186) {$p!_{186}$};
+\node[state] at (7,-8) (n246) {$p!_{246}$};
+\node[state] at (0,-6) (n168) {$p!_{168}$};
+\node[state] at (9,-4) (n277) {$\cup_{277}$};
+\node[state] at (10,-8) (n265) {$p!_{265}$};
+\node[state] at (2,-2) (n206) {$p!_{206}$};
+\node[state] at (8,-12) (n244) {$p!_{244}$};
+\node[state] at (8,-6) (n266) {$p!_{266}$};
+\node[state] at (4,-4) (n205) {$p!_{205}$};
+\node[state] at (10,-10) (n264) {$p!_{264}$};
+\node[initial, state] at (6,0) (n279) {$\cup_{279}$};
+\node[state] at (2,-10) (n180) {$q!_{180}$};
+\node[state] at (4,-6) (n204) {$p!_{204}$};
+\node[state] at (10,-14) (n259) {$q!_{259}$};
+
+\draw[->, thick] (n279) edge [left] node {} (n206);
+\draw[->, thick] (n279) edge [left] node {} (n278);
+\draw[->, thick] (n206) edge [left] node {a} (n186);
+\draw[->, thick] (n206) edge [left] node {b} (n205);
+\draw[->, thick] (n186) edge [left] node {a} (n168);
+\draw[->, thick] (n186) edge [left] node {b} (n185);
+\draw[->, thick] (n168) edge [left] node {a} (n164);
+\draw[->, thick] (n168) edge [above, loop left] node {b} (n168);
+\draw[->, thick] (n164) edge [right, bend right] node {a} (n168);
+\draw[->, thick] (n185) edge [left] node {a} (n184);
+\draw[->, thick] (n184) edge [left] node {a} (n180);
+\draw[->, thick] (n184) edge [above, loop left] node {b} (n184);
+\draw[->, thick] (n180) edge [right, bend right] node {a} (n184);
+\draw[->, thick] (n205) edge [left] node {a} (n204);
+\draw[->, thick] (n204) edge [left] node {a} (n203);
+\draw[->, thick] (n203) edge [left] node {a} (n199);
+\draw[->, thick] (n203) edge [above, loop left] node {b} (n203);
+\draw[->, thick] (n199) edge [right, bend right] node {a} (n203);
+\draw[->, thick] (n278) edge [left] node {a} (n277);
+\draw[->, thick] (n277) edge [left] node {} (n266);
+\draw[->, thick] (n277) edge [left] node {} (n276);
+\draw[->, thick] (n266) edge [left] node {a} (n246);
+\draw[->, thick] (n266) edge [left] node {b} (n265);
+\draw[->, thick] (n246) edge [left] node {a} (n228);
+\draw[->, thick] (n246) edge [left] node {b} (n245);
+\draw[->, thick] (n228) edge [left] node {a} (n224);
+\draw[->, thick] (n228) edge [above, loop left] node {b} (n228);
+\draw[->, thick] (n224) edge [right, bend right] node {a} (n228);
+\draw[->, thick] (n245) edge [left] node {a} (n244);
+\draw[->, thick] (n244) edge [left] node {a} (n240);
+\draw[->, thick] (n244) edge [above, loop left] node {b} (n244);
+\draw[->, thick] (n240) edge [right, bend right] node {a} (n244);
+\draw[->, thick] (n265) edge [left] node {a} (n264);
+\draw[->, thick] (n264) edge [left] node {a} (n263);
+\draw[->, thick] (n263) edge [left] node {a} (n259);
+\draw[->, thick] (n263) edge [above, loop left] node {b} (n263);
+\draw[->, thick] (n259) edge [right, bend right] node {a} (n263);
+\draw[->, thick] (n276) edge [left, bend left] node {a} (n277);
+\draw[->, thick] (n276) edge [left] node {b} (n275);
+\draw[->, thick] (n275) edge [left, bend right] node {a} (n278);
+
+\end{tikzpicture}
+}
+\end{center}
+
+\section{$S'''_r$: derivative wrt $p!a$ to degree 2}
+
+\begin{center}    
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}
+\tikzset{initial text=$ $}
+
+\node[state] at (6,-10) (n379) {$p!_{379}$};
+\node[state] at (8,-10) (n404) {$p!_{404}$};
+\node[state] at (4,-10) (n353) {$q!_{353}$};
+\node[state] at (2,-4) (n329) {$p!_{329}$};
+\node[state] at (2,-6) (n328) {$p!_{328}$};
+\node[state] at (10,-4) (n425) {$p!_{425}$};
+\node[state] at (10,-8) (n423) {$p!_{423}$};
+\node[state] at (8,-6) (n406) {$p!_{406}$};
+\node[state] at (8,-12) (n399) {$q!_{399}$};
+\node[state] at (8,-8) (n405) {$p!_{405}$};
+\node[state] at (4,-8) (n358) {$p!_{358}$};
+\node[initial, state] at (5,0) (n427) {$\cup_{427}$};
+\node[state] at (0,-4) (n307) {$p!_{307}$};
+\node[state] at (6,-8) (n380) {$p!_{380}$};
+\node[state] at (5,-6) (n381) {$p!_{381}$};
+\node[state] at (0,-6) (n302) {$q!_{302}$};
+\node[state] at (10,-6) (n424) {$p!_{424}$};
+\node[state] at (6,-4) (n407) {$p!_{407}$};
+\node[state] at (2,-8) (n323) {$q!_{323}$};
+\node[state] at (1,-2) (n330) {$p!_{330}$};
+\node[state] at (7,-2) (n426) {$\cup_{426}$};
+\node[state] at (6,-12) (n374) {$q!_{374}$};
+
+\draw[->, thick] (n427) edge [left] node {} (n330);
+\draw[->, thick] (n427) edge [left] node {} (n426);
+\draw[->, thick] (n330) edge [left] node {a} (n307);
+\draw[->, thick] (n330) edge [left] node {b} (n329);
+\draw[->, thick] (n307) edge [left] node {a} (n302);
+\draw[->, thick] (n307) edge [above, loop left] node {b} (n307);
+\draw[->, thick] (n302) edge [right, bend right] node {a} (n307);
+\draw[->, thick] (n329) edge [left] node {a} (n328);
+\draw[->, thick] (n328) edge [left] node {a} (n323);
+\draw[->, thick] (n328) edge [above, loop left] node {b} (n328);
+\draw[->, thick] (n323) edge [right, bend right] node {a} (n328);
+\draw[->, thick] (n426) edge [left] node {} (n407);
+\draw[->, thick] (n426) edge [left] node {} (n425);
+\draw[->, thick] (n407) edge [left] node {a} (n381);
+\draw[->, thick] (n407) edge [left] node {b} (n406);
+\draw[->, thick] (n381) edge [left] node {a} (n358);
+\draw[->, thick] (n381) edge [left] node {b} (n380);
+\draw[->, thick] (n358) edge [left] node {a} (n353);
+\draw[->, thick] (n358) edge [above, loop left] node {b} (n358);
+\draw[->, thick] (n353) edge [right, bend right] node {a} (n358);
+\draw[->, thick] (n380) edge [left] node {a} (n379);
+\draw[->, thick] (n379) edge [left] node {a} (n374);
+\draw[->, thick] (n379) edge [above, loop left] node {b} (n379);
+\draw[->, thick] (n374) edge [right, bend right] node {a} (n379);
+\draw[->, thick] (n406) edge [left] node {a} (n405);
+\draw[->, thick] (n405) edge [left] node {a} (n404);
+\draw[->, thick] (n404) edge [left] node {a} (n399);
+\draw[->, thick] (n404) edge [above, loop left] node {b} (n404);
+\draw[->, thick] (n399) edge [right, bend right] node {a} (n404);
+\draw[->, thick] (n425) edge [left, bend left] node {a} (n426);
+\draw[->, thick] (n425) edge [left] node {b} (n424);
+\draw[->, thick] (n424) edge [left] node {a} (n423);
+\draw[->, thick] (n423) edge [left, bend right] node {a} (n426);
+
+\end{tikzpicture}
+}
+\end{center}
+
+\section{$S''''_r$: derivative wrt $p!b$ to degree 1}
+
+\begin{center}    
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}
+\tikzset{initial text=$ $}
+
+\node[state] at (10,-10) (n614) {$p!_{614}$};
+\node[state] at (6,-10) (n602) {$p!_{602}$};
+\node[state] at (6,-18) (n562) {$q!_{562}$};
+\node[state] at (2,-4) (n498) {$p!_{498}$};
+\node[state] at (0,-4) (n463) {$p!_{463}$};
+\node[state] at (0,-2) (n464) {$p!_{464}$};
+\node[state] at (2,-8) (n496) {$p!_{496}$};
+\node[state] at (5,-12) (n570) {$p!_{570}$};
+\node[initial, state] at (5,0) (n619) {$\cup_{619}$};
+\node[state] at (4,-14) (n542) {$p!_{542}$};
+\node[state] at (7,-8) (n615) {$\cup_{615}$};
+\node[state] at (8,-18) (n593) {$q!_{593}$};
+\node[state] at (0,-6) (n457) {$q!_{457}$};
+\node[state] at (6,-14) (n569) {$p!_{569}$};
+\node[state] at (6,-2) (n618) {$\cup_{618}$};
+\node[state] at (8,-12) (n601) {$p!_{601}$};
+\node[state] at (7,-6) (n616) {$p!_{616}$};
+\node[state] at (8,-16) (n599) {$p!_{599}$};
+\node[state] at (2,-10) (n490) {$q!_{490}$};
+\node[state] at (7,-4) (n617) {$p!_{617}$};
+\node[state] at (8,-14) (n600) {$p!_{600}$};
+\node[state] at (2,-6) (n497) {$p!_{497}$};
+\node[state] at (6,-16) (n568) {$p!_{568}$};
+\node[state] at (4,-16) (n536) {$q!_{536}$};
+
+\draw[->, thick] (n619) edge [left] node {} (n464);
+\draw[->, thick] (n619) edge [left] node {} (n618);
+\draw[->, thick] (n464) edge [left] node {a} (n463);
+\draw[->, thick] (n463) edge [left] node {a} (n457);
+\draw[->, thick] (n463) edge [above, loop left] node {b} (n463);
+\draw[->, thick] (n457) edge [right, bend right] node {a} (n463);
+\draw[->, thick] (n618) edge [left] node {} (n498);
+\draw[->, thick] (n618) edge [left] node {} (n617);
+\draw[->, thick] (n498) edge [left] node {a} (n497);
+\draw[->, thick] (n497) edge [left] node {a} (n496);
+\draw[->, thick] (n496) edge [left] node {a} (n490);
+\draw[->, thick] (n496) edge [above, loop left] node {b} (n496);
+\draw[->, thick] (n490) edge [right, bend right] node {a} (n496);
+\draw[->, thick] (n617) edge [left] node {a} (n616);
+\draw[->, thick] (n616) edge [left] node {a} (n615);
+\draw[->, thick] (n615) edge [left] node {} (n602);
+\draw[->, thick] (n615) edge [left] node {} (n614);
+\draw[->, thick] (n602) edge [left] node {a} (n570);
+\draw[->, thick] (n602) edge [left] node {b} (n601);
+\draw[->, thick] (n570) edge [left] node {a} (n542);
+\draw[->, thick] (n570) edge [left] node {b} (n569);
+\draw[->, thick] (n542) edge [left] node {a} (n536);
+\draw[->, thick] (n542) edge [above, loop left] node {b} (n542);
+\draw[->, thick] (n536) edge [right, bend right] node {a} (n542);
+\draw[->, thick] (n569) edge [left] node {a} (n568);
+\draw[->, thick] (n568) edge [left] node {a} (n562);
+\draw[->, thick] (n568) edge [above, loop left] node {b} (n568);
+\draw[->, thick] (n562) edge [right, bend right] node {a} (n568);
+\draw[->, thick] (n601) edge [left] node {a} (n600);
+\draw[->, thick] (n600) edge [left] node {a} (n599);
+\draw[->, thick] (n599) edge [left] node {a} (n593);
+\draw[->, thick] (n599) edge [above, loop left] node {b} (n599);
+\draw[->, thick] (n593) edge [right, bend right] node {a} (n599);
+\draw[->, thick] (n614) edge [left, bend left] node {a} (n615);
+\draw[->, thick] (n614) edge [left, bend right] node {b} (n617);
+
+\end{tikzpicture}
+}
+\end{center}
+
+\end{document}
